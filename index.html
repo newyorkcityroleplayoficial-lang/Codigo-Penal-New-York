@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código Penal - Miami City RP</title>
+    <style>
+        :root {
+            --primary-blue: #0a192f;
+            --secondary-blue: #172a45;
+            --accent-gold: #0b78f5;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--secondary-blue);
+            border-bottom: 3px solid var(--accent-gold);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: 2px solid var(--secondary-blue);
+            border-radius: 5px;
+            background-color: #0f172a;
+            color: white;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .grid-codigos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .codigo-card {
+            background-color: var(--secondary-blue);
+            border-left: 5px solid var(--accent-gold);
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .codigo-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .codigo-num {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .info-item {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>New York City RolePlay Serio</h1>
+        <p>Departamento de Justicia - Código Penal Oficial, Recuerden todo es en minutos meses = minutos, años = horas</p>
+    </header>
+
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Buscar código o delito...">
+        </div>
+
+        <div class="grid-codigos" id="contenedor-codigos"></div>
+    </div>
+
+    <script>
+        // AQUÍ ES DONDE DEBES COMPLETAR TU INFORMACIÓN.
+        // Tienes 50 objetos numerados del 1 al 50 listos para rellenar.
+        const codigosPenales = [
+            { id: 1, nombre: "Allanamiento de morada", condena: "30 meses", multa: "$750" },
+            { id: 2, nombre: "Extracción ilícita de un objeto en propiedad privada", condena: "20 meses", multa: "400" },
+            { id: 3, nombre: "Asalto a mano armada", condena: "50 meses", multa: "900" },
+            { id: 4, nombre: "Tentativa de robo", condena: "25 meses", multa: "500", },
+            { id: 5, nombre: "Robo en grupo sin violencia", condena: "40 meses", multa: "1200" },
+            { id: 6, nombre: "Posesión de armas blancas", condena: "N/A", multa: "1000" },
+            { id: 7, nombre: "Posesión ilegal de armamento", condena: "50 meses", multa: "1000" },
+            { id: 8, nombre: "Posesión de armamento ilícito con intención de contrabando", condena: "100 meses", multa: "1750" },
+            { id: 9, nombre: "Tráfico de armamento", condena: "150 meses", multa: "4500" },
+            { id: 10, nombre: "Intención de tráfico de armamento ilícito", condena: "200 meses", multa: "4000" },
+            { id: 11, nombre: "Tráfico de armamento adquirido con licencia", condena: "80 meses", multa: "200" },
+            { id: 12, nombre: "Mostrar el arma de fuego en vía pública", condena: "N/A", multa: "400" },
+            { id: 13, nombre: "Prestar arma con licencia a un civil sin licencia", condena: "40 meses", multa: "600" },
+            { id: 14, nombre: "Disparo injustificado", condena: "60 meses", multa: "1000" },
+            { id: 15, nombre: "Conducción temeraria", condena: "20 meses", multa: "850" },
+            { id: 16, nombre: "Daños a la propiedad privada o pública con un vehículo", condena: "N/A", multa: "400" },
+            { id: 17, nombre: "Conducir en dirección contraria", condena: "N/A", multa: "200" },
+            { id: 18, nombre: "Conducción bajo efectos de sustancias ilícitas", condena: "5 meses", multa: "500" },
+            { id: 19, nombre: "Conducción bajo los efectos del alcohol", condena: "4 meses", multa: "400" },
+            { id: 20, nombre: "Exceso de velocidad", condena: "N/A", multa: "150" },
+            { id: 21, nombre: "Conducción sin una licencia de conducir o una falsa", condena: "40 meses", multa: "300" },
+            { id: 22, nombre: "Conducción con una licencia caducada", condena: "N/A", multa: "50" },
+            { id: 23, nombre: "Mal estacionamiento", condena: "N/A", multa: "100" },
+            { id: 24, nombre: "Obstrucción del tráfico", condena: "N/A", multa: "75" },
+            { id: 25, nombre: "No ceder el paso a los vehículos de emergencia", condena: "", multa: "60" },
+            { id: 26, nombre: "No tener los elementos de seguridad (autos)", condena: "N/A", multa: "40" },
+            { id: 27, nombre: "Conducir un vehículo en mal estado", condena: "N/A", multa: "80" },
+            { id: 28, nombre: "Ignorar señales de tránsito", condena: "N/A", multa: "90" },
+            { id: 29, nombre: "Realizar un adelantamiento indebido", condena: "N/A", multa: "120" },
+            { id: 30, nombre: "Ignorar las señales de los agentes que regulan la circulación", condena: "N/A", multa: "60" },
+            { id: 31, nombre: "Conducir por fuera de la calzada", condena: "N/A", multa: "75" },
+            { id: 32, nombre: "Uso indebido del claxon", condena: "N/A", multa: "20" },
+            { id: 33, nombre: "Circular sin matrícula o con una falsa", condena: "N/A", multa: "80" },
+            { id: 34, nombre: "Accidente y fuga", condena: "50 meses", multa: "300" },
+            { id: 35, nombre: "Saltarse u omitir un control de tráfico", condena: "N/A", multa: "200" },
+            { id: 36, nombre: "Participación en carreras ilícitas", condena: "40 meses", multa: "500" },
+            { id: 37, nombre: "Negativa a identificarse", condena: "15 meses", multa: "150" },
+            { id: 38, nombre: "Resistencia a un control vehicular", condena: "30 meses", multa: "300" },
+            { id: 39, nombre: "Agresión verbal", condena: "N/A", multa: "100" },
+            { id: 40, nombre: "Agresión física leve", condena: "20 meses", multa: "300" },
+            { id: 41, nombre: "Agresión física grave", condena: "80 meses", multa: "500" },
+            { id: 42, nombre: "Agresión a un funcionario público", condena: "80 meses", multa: "1000" },
+            { id: 43, nombre: "Disturbios en la vía pública", condena: "30 meses", multa: "400" },
+            { id: 44, nombre: "Desobediencia a la autoridad", condena: "25 meses", multa: "250" },
+            { id: 45, nombre: "Obstrucción a la justicia", condena: "40 meses", multa: "400" },
+            { id: 46, nombre: "Amenazas", condena: "30 meses", multa: "250" },
+            { id: 47, nombre: "Resistencia a la autoridad", condena: "35 meses", multa: "400" },
+            { id: 48, nombre: "Secuestro", condena: "120 meses", multa: "2000" },
+            { id: 49, nombre: "Homicidio", condena: "150 meses", multa: "3000" },
+            { id: 50, nombre: "Intento de homicidio", condena: "100 meses", multa: "2500" },
+            { id: 51, nombre: "Robo a mano armada", condena: "80 meses", multa: "1500" },
+            { id: 52, nombre: "Robo agravado", condena: "100 meses", multa: "2000" },
+            { id: 53, nombre: "Extorsión", condena: "90 meses", multa: "1800" },
+            { id: 54, nombre: "Fuga de prisión", condena: "150 meses", multa: "2500" },
+            { id: 55, nombre: "Terrorismo o actos similares", condena: "200 meses", multa: "5000" },
+            { id: 56, nombre: "Uso de explosivos", condena: "160 meses", multa: "4000" },
+            { id: 57, nombre: "Incendio provocado", condena: "180 meses", multa: "3500" },
+            { id: 58, nombre: "Impostación de identidad", condena: "70 meses", multa: "2000" },
+            { id: 59, nombre: "Consumo de drogas en vía pública", condena: "N/A", multa: "350" },
+            { id: 60, nombre: "Posesión de drogas", condena: "30 meses", multa: "500" },
+            { id: 61, nombre: "Tráfico de drogas", condena: "100 meses", multa: "2000" },
+            { id: 62, nombre: "Corrupción de funcionario público", condena: "120 meses", multa: "3000" },
+            { id: 63, nombre: "Soborno", condena: "60 meses", multa: "1000" },
+            { id: 64, nombre: "Estafa", condena: "40 meses", multa: "800" },
+            { id: 65, nombre: "Evasión de multas o sanciones", condena: "N/A", multa: "Multa original x2" },
+            { id: 66, nombre: "Fraude documental", condena: "90 meses", multa: "2000" },
+            { id: 67, nombre: "Lavado de dinero", condena: "120 meses", multa: "3500" },
+{ id: 68, nombre: "Asociación delictuosa", condena: "100 meses", multa: "2500" },
+{ id: 69, nombre: "Pertenencia a organización criminal", condena: "140 meses", multa: "4000" },
+{ id: 70, nombre: "Encubrimiento de un delito", condena: "50 meses", multa: "900" },
+{ id: 71, nombre: "Falsificación de documentos oficiales", condena: "80 meses", multa: "1800" },
+{ id: 72, nombre: "Suplantación de funcionario público", condena: "90 meses", multa: "2500" },
+{ id: 73, nombre: "Abuso de autoridad", condena: "100 meses", multa: "3000" },
+{ id: 74, nombre: "Negligencia grave de funcionario público", condena: "60 meses", multa: "1500" },
+{ id: 75, nombre: "Perjurio (falso testimonio)", condena: "70 meses", multa: "1200" },
+{ id: 76, nombre: "Destrucción de evidencia", condena: "80 meses", multa: "1500" },
+{ id: 77, nombre: "Manipulación de evidencia", condena: "90 meses", multa: "1800" },
+{ id: 78, nombre: "Ocultamiento de un prófugo", condena: "60 meses", multa: "1200" },
+{ id: 79, nombre: "Falsa denuncia", condena: "40 meses", multa: "700" },
+{ id: 80, nombre: "Falsa alarma o reporte de emergencia", condena: "35 meses", multa: "600" },
+{ id: 81, nombre: "Vandalismo", condena: "25 meses", multa: "500" },
+{ id: 82, nombre: "Daños agravados a bienes públicos", condena: "60 meses", multa: "1200" },
+{ id: 83, nombre: "Invasión de propiedad gubernamental", condena: "50 meses", multa: "900" },
+{ id: 84, nombre: "Ingreso no autorizado a instalaciones restringidas", condena: "70 meses", multa: "1500" },
+{ id: 85, nombre: "Portación de objetos robados", condena: "35 meses", multa: "700" },
+{ id: 86, nombre: "Receptación de bienes robados", condena: "60 meses", multa: "1400" },
+{ id: 87, nombre: "Lavado o alteración de número de serie de vehículo", condena: "90 meses", multa: "2200" },
+{ id: 88, nombre: "Robo de vehículo", condena: "70 meses", multa: "1600" },
+{ id: 89, nombre: "Intento de robo de vehículo", condena: "40 meses", multa: "900" },
+{ id: 90, nombre: "Abandono del lugar del accidente con lesionados", condena: "80 meses", multa: "1800" },
+{ id: 91, nombre: "Conducción causando lesiones", condena: "70 meses", multa: "1500" },
+{ id: 92, nombre: "Homicidio culposo por accidente de tránsito", condena: "120 meses", multa: "2500" },
+{ id: 93, nombre: "Uso indebido de frecuencias de emergencia", condena: "30 meses", multa: "500" },
+{ id: 94, nombre: "Interferencia con servicios de emergencia", condena: "50 meses", multa: "1200" },
+{ id: 95, nombre: "Obstrucción de una investigación policial", condena: "60 meses", multa: "1300" },
+{ id: 96, nombre: "Violación de orden de alejamiento", condena: "45 meses", multa: "800" },
+{ id: 97, nombre: "Acoso", condena: "35 meses", multa: "700" },
+{ id: 98, nombre: "Privación ilegal de la libertad", condena: "100 meses", multa: "2200" },
+{ id: 99, nombre: "Intento de secuestro", condena: "80 meses", multa: "1800" },
+{ id: 100, nombre: "Conspiración para cometer un delito grave", condena: "90 meses", multa: "2000" },
+{ id: 101, nombre: "Conspiración criminal", condena: "80 meses", multa: "1800" },
+{ id: 102, nombre: "Complicidad en un delito", condena: "60 meses", multa: "1200" },
+{ id: 103, nombre: "Financiamiento de actividades criminales", condena: "140 meses", multa: "4000" },
+{ id: 104, nombre: "Reincidencia delictiva", condena: "+25% de la condena", multa: "N/A" },
+{ id: 105, nombre: "Ocultamiento de pruebas", condena: "60 meses", multa: "1000" },
+{ id: 106, nombre: "Alteración de una escena del crimen", condena: "80 meses", multa: "1800" },
+{ id: 107, nombre: "Falsificación de placas vehiculares", condena: "50 meses", multa: "900" },
+{ id: 108, nombre: "Alteración del VIN de un vehículo", condena: "80 meses", multa: "1800" },
+{ id: 109, nombre: "Posesión de vehículo robado", condena: "60 meses", multa: "1400" },
+{ id: 110, nombre: "Venta de vehículo robado", condena: "100 meses", multa: "2500" },
+
+{ id: 111, nombre: "Robo de vehículo oficial", condena: "120 meses", multa: "3000" },
+{ id: 112, nombre: "Daños a vehículo gubernamental", condena: "50 meses", multa: "1200" },
+{ id: 113, nombre: "Sabotaje a infraestructura pública", condena: "160 meses", multa: "4500" },
+{ id: 114, nombre: "Sabotaje a servicios de emergencia", condena: "180 meses", multa: "5000" },
+{ id: 115, nombre: "Acceso ilegal a instalaciones militares", condena: "120 meses", multa: "3500" },
+{ id: 116, nombre: "Posesión de explosivos sin autorización", condena: "120 meses", multa: "3500" },
+{ id: 117, nombre: "Fabricación ilegal de explosivos", condena: "180 meses", multa: "5000" },
+{ id: 118, nombre: "Amenaza de bomba", condena: "140 meses", multa: "4000" },
+{ id: 119, nombre: "Fabricación ilegal de armas", condena: "160 meses", multa: "4500" },
+{ id: 120, nombre: "Modificación ilegal de armas", condena: "90 meses", multa: "2200" },
+
+{ id: 121, nombre: "Venta ilegal de municiones", condena: "100 meses", multa: "2500" },
+{ id: 122, nombre: "Posesión de munición prohibida", condena: "70 meses", multa: "1500" },
+{ id: 123, nombre: "Portación de arma con número de serie alterado", condena: "90 meses", multa: "2200" },
+{ id: 124, nombre: "Ocultar un arma utilizada en un delito", condena: "80 meses", multa: "1800" },
+{ id: 125, nombre: "Abandono de arma de fuego", condena: "40 meses", multa: "800" },
+{ id: 126, nombre: "Uso negligente de arma de fuego", condena: "60 meses", multa: "1200" },
+{ id: 127, nombre: "Disparo contra propiedad privada", condena: "90 meses", multa: "1800" },
+{ id: 128, nombre: "Disparo contra propiedad gubernamental", condena: "120 meses", multa: "2500" },
+{ id: 129, nombre: "Disparo desde un vehículo", condena: "140 meses", multa: "3500" },
+{ id: 130, nombre: "Ataque armado contra civiles", condena: "180 meses", multa: "4500" },
+
+{ id: 131, nombre: "Ataque armado contra funcionarios", condena: "200 meses", multa: "5000" },
+{ id: 132, nombre: "Emboscada a autoridades", condena: "220 meses", multa: "5500" },
+{ id: 133, nombre: "Intento de liberar a un detenido", condena: "120 meses", multa: "3000" },
+{ id: 134, nombre: "Ayuda a la fuga de un reo", condena: "140 meses", multa: "3500" },
+{ id: 135, nombre: "Ingreso de objetos prohibidos a prisión", condena: "90 meses", multa: "1800" },
+{ id: 136, nombre: "Motín en centro penitenciario", condena: "160 meses", multa: "4500" },
+{ id: 137, nombre: "Extorsión agravada", condena: "120 meses", multa: "3000" },
+{ id: 138, nombre: "Cobro de piso", condena: "150 meses", multa: "4000" },
+{ id: 139, nombre: "Usurpación de propiedad", condena: "60 meses", multa: "1200" },
+{ id: 140, nombre: "Fraude inmobiliario", condena: "90 meses", multa: "2200" },
+
+{ id: 141, nombre: "Fraude comercial", condena: "70 meses", multa: "1500" },
+{ id: 142, nombre: "Fraude electrónico", condena: "80 meses", multa: "1800" },
+{ id: 143, nombre: "Acceso no autorizado a sistemas informáticos", condena: "90 meses", multa: "2000" },
+{ id: 144, nombre: "Robo de información confidencial", condena: "100 meses", multa: "2500" },
+{ id: 145, nombre: "Sabotaje informático", condena: "140 meses", multa: "3500" },
+{ id: 146, nombre: "Uso de identidad falsa", condena: "60 meses", multa: "1200" },
+{ id: 147, nombre: "Creación de documentos falsos", condena: "80 meses", multa: "1800" },
+{ id: 148, nombre: "Uso de documentos falsificados", condena: "70 meses", multa: "1500" },
+{ id: 149, nombre: "Incumplimiento de libertad condicional", condena: "40 meses", multa: "800" },
+{ id: 150, nombre: "Violación de medidas cautelares", condena: "60 meses", multa: "1200" }
+
+            
+            
+            
+            
+            
+            
+            
+            
+            
+
+            
+            
+
+        ];
+
+        // Función para renderizar las tarjetas en la pantalla
+        function renderCodigos(lista) {
+            const contenedor = document.getElementById('contenedor-codigos');
+            contenedor.innerHTML = '';
+            
+            lista.forEach(codigo => {
+                const card = document.createElement('div');
+                card.className = 'codigo-card';
+                card.innerHTML = `
+                    <div class="codigo-num">ARTÍCULO #${codigo.id}</div>
+                    <div class="info-item"><span class="info-label">Nombre:</span> <span class="info-value">${codigo.nombre || '<i>No asignado</i>'}</span></div>
+                    <div class="info-item"><span class="info-label">Condena:</span> <span class="info-value">${codigo.condena || '<i>No asignada</i>'}</span></div>
+                    <div class="info-item"><span class="info-label">Multa:</span> <span class="info-value">${codigo.multa || '<i>No asignada</i>'}</span></div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        // Lógica del buscador en tiempo real
+        document.getElementById('search').addEventListener('input', (e) => {
+            const text = e.target.value.toLowerCase();
+            const filtrados = codigosPenales.filter(c => 
+                c.nombre.toLowerCase().includes(text) || 
+                c.id.toString().includes(text)
+            );
+            renderCodigos(filtrados);
+        });
+
+        // Inicializar la página mostrando los códigos
+        renderCodigos(codigosPenales);
+    </script>
+</body>
+</html>
